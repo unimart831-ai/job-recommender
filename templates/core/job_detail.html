@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }}{% endblock %}
+{% block body_class %}page-jobs{% endblock %}
+{% block content %}
+<section class="jobs-floor detail-floor">
+  <div class="jobs-floor-copy">
+    <a class="detail-back" href="{% url 'jobs' %}">← Back to opportunities</a>
+    <p class="eyebrow">{{ job.employment_type|default:"Opportunity"|capfirst }}</p>
+    <h1>{{ job.title }}</h1>
+    <p>{{ subtitle }}</p>
+    <div class="detail-actions">
+      {% if user.is_authenticated %}
+      <form method="post" action="{% url 'toggle_save' job.pk %}">{% csrf_token %}
+        <button class="btn btn-brand" type="submit">{% if saved %}Saved{% else %}Save opportunity{% endif %}</button>
+      </form>
+      {% else %}
+      <a class="btn btn-brand" href="{% url 'login' %}?next={{ request.path }}">Log in to save</a>
+      {% endif %}
+      {% if job.source_url %}
+      <a class="btn btn-brand" href="{{ job.source_url }}" target="_blank" rel="noopener">Continue to application</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="jobs-board">
+  {% if facts %}
+  <dl class="detail-facts">
+    {% for label, value in facts %}
+    <div>
+      <dt>{{ label }}</dt>
+      <dd>{{ value }}</dd>
+    </div>
+    {% endfor %}
+  </dl>
+  {% endif %}
+  {% if skills %}
+  <h2>Skills</h2>
+  <ul class="skill-pills">
+    {% for skill in skills %}<li>{{ skill }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% if about %}
+  <h2>About this opportunity</h2>
+  <div class="detail-about">{{ about|linebreaks }}</div>
+  {% endif %}
+  {% if not facts and not skills and not about %}
+  <p class="account-empty">This record has no further description.</p>
+  {% endif %}
+</section>
+{% endblock %}

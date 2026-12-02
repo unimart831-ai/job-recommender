@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Your dashboard{% endblock %}
+{% block body_class %}page-account{% endblock %}
+{% block content %}
+<section class="account-floor">
+  <p class="eyebrow">Your career space</p>
+  <h1>Welcome back, {{ user.first_name|default:user.email }}.</h1>
+  <p>Keep your profile current and return to the roles you saved.</p>
+</section>
+
+<section class="account-board">
+  <div class="account-summary">
+    <div>
+      <p class="eyebrow dark">Your profile</p>
+      <h2>{{ profile.headline|default:"Add your professional headline" }}</h2>
+      <p>{{ user.get_full_name|default:user.email }}{% if profile.location %} · {{ profile.location }}{% endif %}</p>
+      <div class="profile-progress">
+        <div><span>Profile details</span><b>{{ profile_percent }}%</b></div>
+        <div class="progress-track"><i style="width:{{ profile_percent }}%"></i></div>
+      </div>
+    </div>
+    <a class="btn btn-brand" href="{% url 'profile' %}">Update profile <span aria-hidden="true">→</span></a>
+  </div>
+
+  <div class="account-block">
+    <div class="account-block-head">
+      <h2>Recommended for you</h2>
+      <a href="{% url 'jobs' %}">Explore all</a>
+    </div>
+    <div class="job-list">
+      {% for item in recommendations %}
+      <a class="job-row" href="{% url 'job_detail' item.job.pk %}">
+        <span class="company-avatar">{{ item.job.company|default:"J"|slice:":1"|upper }}</span>
+        <span>
+          <strong>{{ item.job.title }}</strong>
+          <small>{{ item.job.company|default:"Recruiting organization" }} · {{ item.job.location|default:"Location not specified" }}</small>
+          {% if item.reason %}<small>{{ item.reason }}</small>{% endif %}
+        </span>
+        <span class="row-go" aria-hidden="true">View →</span>
+      </a>
+      {% empty %}
+      <p class="account-empty">Recommendations appear after your profile and the job catalogue are in place. <a class="text-link" href="{% url 'jobs' %}">Browse opportunities</a></p>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="account-block">
+    <div class="account-block-head">
+      <h2>Recently saved</h2>
+      <a href="{% url 'saved_jobs' %}">View saved jobs</a>
+    </div>
+    <div class="job-list">
+      {% for item in saved %}
+      <a class="job-row" href="{% url 'job_detail' item.job.pk %}">
+        <span class="company-avatar">{{ item.job.company|default:"J"|slice:":1"|upper }}</span>
+        <span>
+          <strong>{{ item.job.title }}</strong>
+          <small>{{ item.job.company|default:"Recruiting organization" }} · {{ item.job.location|default:"Location not specified" }}</small>
+        </span>
+        <span class="row-go" aria-hidden="true">View →</span>
+      </a>
+      {% empty %}
+      <p class="account-empty">You have not saved any opportunities yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

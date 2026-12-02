@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Saved opportunities{% endblock %}
+{% block body_class %}page-account{% endblock %}
+{% block content %}
+<section class="account-floor">
+  <p class="eyebrow">Your shortlist</p>
+  <h1>Saved opportunities</h1>
+  <p>Roles you marked to come back to.</p>
+</section>
+
+<section class="account-board">
+  <div class="job-list">
+    {% for item in items %}
+    <a class="job-row" href="{% url 'job_detail' item.job.pk %}">
+      <span class="company-avatar">{{ item.job.company|default:"J"|slice:":1"|upper }}</span>
+      <span>
+        <strong>{{ item.job.title }}</strong>
+        <small>{{ item.job.company|default:"Recruiting organization" }} · {{ item.job.location|default:"Location not specified" }}</small>
+      </span>
+      <span class="row-go" aria-hidden="true">View →</span>
+    </a>
+    {% empty %}
+    <div class="jobs-empty">
+      <h2>No saved opportunities yet</h2>
+      <p>Save jobs you want to consider later.</p>
+      <a class="btn btn-brand" href="{% url 'jobs' %}">Explore jobs <span aria-hidden="true">→</span></a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

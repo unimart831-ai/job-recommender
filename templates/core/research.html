@@ -1,0 +1,330 @@
+{% extends "base.html" %}
+{% block title %}Research{% endblock %}
+{% block body_class %}page-account page-research{% endblock %}
+{% block content %}
+<div class="rp-shell">
+  {% if ready %}
+  <aside class="rp-rail" aria-label="Report sections">
+    <p class="rp-rail-label">Contents</p>
+    <nav class="rp-rail-nav">
+      <a href="#overview" class="is-active"><span>01</span> Overview &amp; Data</a>
+      <a href="#prep"><span>02</span> Preparation</a>
+      <a href="#eda"><span>03</span> Exploratory Analysis</a>
+      <a href="#models"><span>04</span> Models</a>
+      <a href="#evaluation"><span>05</span> Evaluation</a>
+      <a href="#lookup"><span>06</span> Candidate Lookup</a>
+      <a href="#source"><span>07</span> Source</a>
+    </nav>
+    {% if model_panel.trained %}
+    <div class="rp-rail-meta">
+      <div><span>Artifact</span><strong>{{ model_panel.version }}</strong></div>
+      <div><span>Test cutoff</span><strong>{{ model_panel.cutoff }}</strong></div>
+      <div><span>Dataset</span><strong>JTH v{{ source.version|default:"1.1" }}</strong></div>
+    </div>
+    {% endif %}
+  </aside>
+  {% endif %}
+
+  <article class="rp-main">
+    <header id="overview" class="rp-sheet rp-hero">
+      <div class="rp-hero-top">
+        <p class="rp-kicker">CareerMatch · Research Report</p>
+        <p class="rp-meta">
+          <span>JTH v{{ source.version|default:"1.1" }}</span>
+          <span>Zenodo {{ source.record|default:"21390581" }}</span>
+          {% if model_panel.trained %}<span>Cutoff {{ model_panel.cutoff }}</span>{% endif %}
+        </p>
+      </div>
+      <h1>Recommender report</h1>
+      <p class="rp-subtitle">Offline evaluation of popularity, TF-IDF content, TruncatedSVD collaborative filtering, and hybrid job ranking on JTH recruitment history.</p>
+
+      {% if ready %}
+      <div class="rp-stats">
+        {% for k in kpis %}
+        <div>
+          <strong>{{ k.value }}</strong>
+          <span>{{ k.label }}</span>
+          <small>{{ k.note }}</small>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </header>
+
+    {% if not ready %}
+    <section class="rp-sheet">
+      <h2>EDA summary not found</h2>
+      <p class="rp-lead">Run <code>python download_data.py</code>, <code>python manage.py prepare_data</code> and <code>python manage.py run_eda</code>.</p>
+    </section>
+    {% else %}
+
+    <section class="rp-sheet">
+      <div class="rp-ch"><span>01</span><h2>Dataset structure</h2></div>
+      <p class="rp-lead">Three tables from the JTH release. A history row records one candidate–vacancy recruitment process rather than a click or rating; only an accepted offer is treated as a hire.</p>
+      <table class="rp-table">
+        <thead><tr><th>File</th><th class="num">Rows</th><th>Grain and content</th></tr></thead>
+        <tbody>
+          {% for name, rows, desc in tables %}
+          <tr><td><code>{{ name }}</code></td><td class="num">{{ rows }}</td><td>{{ desc }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section id="prep" class="rp-sheet">
+      <div class="rp-ch"><span>02</span><h2>Preparation &amp; feature scope</h2></div>
+      <p class="rp-lead">Raw CSVs remain untouched. Cleaned tables and a SHA-256 cleaning log are written to <code>data/processed/</code>.</p>
+      <table class="rp-table">
+        <thead><tr><th>Step</th><th>Module</th><th>Description</th></tr></thead>
+        <tbody>
+          {% for step, module, desc in transformations %}
+          <tr><td class="rp-nowrap">{{ step }}</td><td><code>{{ module }}</code></td><td>{{ desc }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div class="rp-cols">
+        <div class="rp-col-box">
+          <h3>Content features (allow-listed)</h3>
+          <p><code>{{ features.included }}</code></p>
+        </div>
+        <div class="rp-col-box">
+          <h3>Excluded from features and UI</h3>
+          <p><code>{{ features.excluded }}</code></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="eda" class="rp-sheet">
+      <div class="rp-ch"><span>03</span><h2>Exploratory analysis</h2></div>
+      <p class="rp-lead">Four empirical properties drive the architecture: a steep recruitment funnel, non-stationary monthly volume, high missingness in structured fields, and severe user cold start.</p>
+      <div class="rp-figs">
+        {% for chart in charts %}
+        <figure class="rp-fig">
+          <div class="rp-fig-head">
+            <span class="rp-fig-num">Fig. {{ forloop.counter }}</span>
+            <h3>{{ chart.title }}</h3>
+          </div>
+          <div id="{{ chart.id }}" class="rp-plot" style="height:{{ chart.height }}px"></div>
+          <figcaption>{{ chart.caption }}</figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </section>
+
+    {% if model_panel.trained %}
+    <section id="models" class="rp-sheet">
+      <div class="rp-ch"><span>04</span><h2>Models &amp; ranking</h2></div>
+      <p class="rp-lead">All four rankers score the same {{ kpis.1.value }}-vacancy catalogue. Previously interacted vacancies are masked before selecting the top k.</p>
+
+      <h3>What is considered when recommending jobs</h3>
+      <div class="rp-factors">
+        {% for title, desc in model_panel.factors %}
+        <div class="rp-col-box">
+          <h3>{{ title }}</h3>
+          <p class="rp-factor-copy">{{ desc }}</p>
+        </div>
+        {% endfor %}
+      </div>
+
+      <h3>Model comparison &amp; interpretation</h3>
+      <div class="rp-scroll">
+        <table class="rp-table">
+          <thead><tr><th>Model</th><th>Method</th><th>What it captures</th><th>Scope &amp; trade-off</th></tr></thead>
+          <tbody>
+            {% for name, method, captures, tradeoff in model_panel.models %}
+            <tr><td class="rp-nowrap">{{ name }}</td><td>{{ method }}</td><td>{{ captures }}</td><td>{{ tradeoff }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="evaluation" class="rp-sheet">
+      <div class="rp-ch"><span>05</span><h2>Evaluation</h2></div>
+      <p class="rp-lead">Chronological evaluation on process date. {{ model_panel.relevance }}</p>
+
+      <div class="rp-split">
+        {% for name, period, n, use in model_panel.split %}
+        <div class="rp-split-item">
+          <span class="rp-split-stage">{{ name }}</span>
+          <strong>{{ n }}</strong>
+          <span class="rp-split-period">{{ period }}</span>
+          <small>{{ use }}</small>
+        </div>
+        {% endfor %}
+      </div>
+
+      <h3>Held-out test comparison (k = 10)</h3>
+      <div class="rp-scroll">
+        <table class="rp-table rp-eval-table">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th class="num">Users</th>
+              <th class="num">Precision@10</th>
+              <th class="num">Recall@10</th>
+              <th class="num">NDCG@10</th>
+              <th class="rp-bar-col" aria-label="Relative NDCG@10"></th>
+              <th class="num">MRR</th>
+              <th class="num">Hit rate@10</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in model_panel.rows %}
+            <tr{% if r.best %} class="rp-best"{% endif %}>
+              <td class="rp-nowrap">{{ r.name }}</td>
+              <td class="num">{{ r.users }}</td>
+              <td class="num">{{ r.p10 }}</td>
+              <td class="num">{{ r.r10 }}</td>
+              <td class="num">{{ r.n10 }}</td>
+              <td class="rp-bar-col">
+                <div class="rp-bar-track"><i style="width:{{ r.bar_pct }}%"></i></div>
+              </td>
+              <td class="num">{{ r.mrr }}</td>
+              <td class="num">{{ r.hr10 }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <dl class="rp-legend">
+        {% for name, desc in model_panel.metric_defs %}
+        <div><dt>{{ name }}</dt><dd>{{ desc }}</dd></div>
+        {% endfor %}
+      </dl>
+
+      <h3>Interpreting the results</h3>
+      <div class="rp-findings">
+        {% for title, body in model_panel.findings %}
+        <div class="rp-finding">
+          <span>0{{ forloop.counter }}</span>
+          <div>
+            <strong>{{ title }}</strong>
+            <p>{{ body }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <h3>Beyond accuracy (hybrid top-10)</h3>
+      <table class="rp-table">
+        <thead><tr><th>Metric</th><th class="num">Value</th><th>Definition</th></tr></thead>
+        <tbody>
+          {% for name, val, desc in model_panel.beyond_rows %}
+          <tr><td class="rp-nowrap">{{ name }}</td><td class="num">{{ val }}</td><td>{{ desc }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <details class="rp-details">
+        <summary>Appendix: k = 5 results and 15-mix validation grid</summary>
+        <div class="rp-details-inner">
+          <div class="rp-scroll">
+            <table class="rp-table">
+              <thead><tr><th>Model</th><th class="num">Precision@5</th><th class="num">Recall@5</th><th class="num">NDCG@5</th><th class="num">MAP@10</th></tr></thead>
+              <tbody>
+                {% for r in model_panel.rows %}
+                <tr><td>{{ r.name }}</td><td class="num">{{ r.p5 }}</td><td class="num">{{ r.r5 }}</td><td class="num">{{ r.n5 }}</td><td class="num">{{ r.map10 }}</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <table class="rp-table">
+            <thead><tr><th class="num">w content</th><th class="num">w collaborative</th><th class="num">w popularity</th><th class="num">Validation NDCG@10</th><th class="num">Users</th></tr></thead>
+            <tbody>
+              {% for g in model_panel.grid %}
+              <tr{% if g.chosen %} class="rp-best"{% endif %}><td class="num">{{ g.c }}</td><td class="num">{{ g.f }}</td><td class="num">{{ g.p }}</td><td class="num">{{ g.ndcg }}</td><td class="num">{{ g.users }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section id="lookup" class="rp-sheet">
+      <div class="rp-ch"><span>06</span><h2>Candidate lookup</h2></div>
+      <p class="rp-lead">Inspect the live top-8 hybrid ranking for a JTH <code>candidate_id</code> from the training catalogue.</p>
+      <form class="rp-form" method="get" action="{% url 'research_lab' %}#lookup">
+        <label>candidate_id <input name="candidate" value="{{ inspection.query }}" maxlength="80" placeholder="Enter dataset candidate_id" autocomplete="off"></label>
+        <button type="submit">Rank top 8</button>
+      </form>
+      {% if inspection.error %}<p class="rp-small">{{ inspection.error }}</p>{% endif %}
+      {% if inspection.rows %}
+      <table class="rp-table">
+        <thead><tr><th>job_id</th><th class="num">Score</th><th>Matched terms / signal</th></tr></thead>
+        <tbody>
+          {% for row in inspection.rows %}<tr><td><code>{{ row.job_id }}</code></td><td class="num">{{ row.score }}</td><td>{{ row.reason }}</td></tr>{% endfor %}
+        </tbody>
+      </table>
+      {% elif inspection.query and not inspection.error %}
+      <p class="rp-small">No ranking returned. The ID is not in the training catalogue.</p>
+      {% endif %}
+    </section>
+    {% else %}
+    <section id="models" class="rp-sheet">
+      <div class="rp-ch"><span>04</span><h2>Models</h2></div>
+      <p class="rp-lead">No saved model. Run <code>python manage.py train_recommender</code>.</p>
+    </section>
+    {% endif %}
+
+    <section id="source" class="rp-sheet">
+      <div class="rp-ch"><span>07</span><h2>Source &amp; provenance</h2></div>
+      <p class="rp-cite">{{ source.citation }} Data: <a href="https://doi.org/{{ source.doi }}" target="_blank" rel="noopener">doi.org/{{ source.doi }}</a>. Licence {{ source.license }}; research and teaching use only.</p>
+      {% if source.files %}
+      <table class="rp-table">
+        <thead><tr><th>File</th><th class="num">Bytes</th><th>SHA-256 (prefix)</th></tr></thead>
+        <tbody>
+          {% for f in source.files %}<tr><td><code>{{ f.name }}</code></td><td class="num">{{ f.bytes }}</td><td><code>{{ f.sha256 }}…</code></td></tr>{% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+    </section>
+    {% endif %}
+  </article>
+</div>
+{% endblock %}
+{% block scripts %}
+{% if ready %}
+{{ charts|json_script:"rp-charts" }}
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script>
+(function () {
+  var specs = JSON.parse(document.getElementById("rp-charts").textContent);
+  var ink = "#1e4b46";
+  specs.forEach(function (spec) {
+    var node = document.getElementById(spec.id);
+    if (!node || typeof Plotly === "undefined") return;
+    var trace = spec.kind === "line"
+      ? {type: "scatter", mode: "lines", x: spec.labels, y: spec.values, line: {color: ink, width: 2}}
+      : {type: "bar", orientation: spec.horizontal ? "h" : "v", marker: {color: ink},
+         x: spec.horizontal ? spec.values : spec.labels, y: spec.horizontal ? spec.labels : spec.values};
+    var layout = {
+      paper_bgcolor: "#fff", plot_bgcolor: "#fff",
+      font: {family: "DM Sans, sans-serif", size: 11.5, color: "#33454c"},
+      margin: spec.horizontal ? {l: 8, r: 16, t: 6, b: 26} : {l: 44, r: 10, t: 6, b: 42},
+      xaxis: {gridcolor: "#edf0f1", zeroline: false, automargin: true, linecolor: "#d0d7da"},
+      yaxis: {gridcolor: "#edf0f1", zeroline: false, automargin: true, linecolor: "#d0d7da"},
+      bargap: 0.34, showlegend: false
+    };
+    if (spec.horizontal) layout.yaxis.autorange = "reversed";
+    Plotly.newPlot(node, [trace], layout, {displayModeBar: false, responsive: true});
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll(".rp-rail-nav a"));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+  if (sections.length && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (a) {
+          a.classList.toggle("is-active", a.getAttribute("href") === "#" + entry.target.id);
+        });
+      });
+    }, {rootMargin: "-18% 0px -68% 0px"});
+    sections.forEach(function (s) { io.observe(s); });
+  }
+})();
+</script>
+{% endif %}
+{% endblock %}

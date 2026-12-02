@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Explore jobs{% endblock %}
+{% block body_class %}page-jobs{% endblock %}
+{% block content %}
+<section class="jobs-floor">
+  <div class="jobs-floor-copy">
+    <p class="eyebrow">Opportunity directory</p>
+    <h1>Explore opportunities</h1>
+    <form class="jobs-search" method="get">
+      <label>Role, skill or keyword
+        <input name="q" value="{{ q }}" placeholder="Python, backend, DevOps, SQL">
+      </label>
+      <label>Location
+        <input name="location" value="{{ location }}" placeholder="City or remote">
+      </label>
+      <button class="btn btn-brand" type="submit">Search</button>
+    </form>
+  </div>
+</section>
+
+<section class="jobs-board jobs-board-cards">
+  <p class="results-line">
+    Showing <b>{{ cards|length }}</b>{% if total_count > cards|length %} of <b>{{ total_count }}</b>{% endif %}
+    {% if q or location %}matching{% else %}open{% endif %} vacancies
+  </p>
+
+  {% if cards %}
+  <div class="jc-grid">
+    {% for item in cards %}
+    <a class="jc-card" href="{% url 'job_detail' item.job.pk %}">
+      <div class="jc-top">
+        <h2>{{ item.job.title }}</h2>
+        {% if item.job.employment_type %}
+        <span class="jc-type">{{ item.job.employment_type }}</span>
+        {% endif %}
+      </div>
+      {% if item.meta %}
+      <p class="jc-meta">{{ item.meta }}</p>
+      {% endif %}
+      <div class="jc-foot">
+        <div class="jc-tags">
+          {% for skill in item.skills %}<span>{{ skill }}</span>{% endfor %}
+          {% if item.extra_skills %}<span class="jc-more">+{{ item.extra_skills }}</span>{% endif %}
+        </div>
+        <span class="jc-go" aria-hidden="true">View →</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="jobs-empty">
+    <h2>No opportunities found</h2>
+    <p>Try another search term, or clear the filters.</p>
+    {% if q or location %}<a class="text-link" href="{% url 'jobs' %}">Clear filters</a>{% endif %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

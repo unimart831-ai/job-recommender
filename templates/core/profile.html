@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Your profile{% endblock %}
+{% block body_class %}page-account{% endblock %}
+{% block content %}
+<section class="account-floor">
+  <p class="eyebrow">Your professional story</p>
+  <h1>Build a profile that reflects you.</h1>
+  <p>These details organize your career information and can support more relevant recommendations.</p>
+</section>
+
+<section class="account-board account-narrow">
+  <form method="post" class="account-form">
+    {% csrf_token %}
+    {% for field in form %}
+    <div class="login-field">
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+      {% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}
+    </div>
+    {% endfor %}
+    <button class="btn btn-brand" type="submit">Save profile <span aria-hidden="true">→</span></button>
+    <p class="account-note">Use specific skills and describe your experience clearly. Leave out personal details that are not needed for job discovery.</p>
+  </form>
+</section>
+{% endblock %}

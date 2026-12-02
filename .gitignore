@@ -1,0 +1,26 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Local config, database & runtime outputs
+.env
+db.sqlite3
+staticfiles/
+media/
+
+# Datasets & trained model artifacts
+data/
+artifacts/
+*.joblib
+
+# Local docs, presentation scripts & Office files (not needed for deployment)
+docs/
+scripts/
+*.pptx
+~$*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
