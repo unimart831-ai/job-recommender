@@ -27,16 +27,29 @@ ALLOWED_HOSTS = _env_list("DJANGO_ALLOWED_HOSTS") or ["127.0.0.1", "localhost"]
 for _host in (
     os.environ.get("RAILWAY_PUBLIC_DOMAIN", "").strip(),
     os.environ.get("RAILWAY_PRIVATE_DOMAIN", "").strip(),
+    os.environ.get("RAILWAY_STATIC_URL", "").strip(),
 ):
     if _host and _host not in ALLOWED_HOSTS:
         ALLOWED_HOSTS.append(_host)
 
+_on_railway = any(
+    os.environ.get(var)
+    for var in ("RAILWAY_ENVIRONMENT", "RAILWAY_PROJECT_ID", "RAILWAY_PRIVATE_DOMAIN", "RAILWAY_PUBLIC_DOMAIN")
+)
+if _on_railway and ".up.railway.app" not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(".up.railway.app")
+
 CSRF_TRUSTED_ORIGINS = _env_list("DJANGO_CSRF_TRUSTED_ORIGINS")
-_railway_domain = os.environ.get("RAILWAY_PUBLIC_DOMAIN", "").strip()
-if _railway_domain:
-    _origin = f"https://{_railway_domain}"
-    if _origin not in CSRF_TRUSTED_ORIGINS:
-        CSRF_TRUSTED_ORIGINS.append(_origin)
+for _domain in (
+    os.environ.get("RAILWAY_PUBLIC_DOMAIN", "").strip(),
+    os.environ.get("RAILWAY_STATIC_URL", "").strip(),
+):
+    if _domain:
+        _origin = f"https://{_domain}"
+        if _origin not in CSRF_TRUSTED_ORIGINS:
+            CSRF_TRUSTED_ORIGINS.append(_origin)
+if _on_railway and "https://*.up.railway.app" not in CSRF_TRUSTED_ORIGINS:
+    CSRF_TRUSTED_ORIGINS.append("https://*.up.railway.app")
 
 INSTALLED_APPS = [
     "django.contrib.admin",
