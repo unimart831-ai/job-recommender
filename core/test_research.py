@@ -134,20 +134,24 @@ class ResearchPipelineTests(TestCase):
         self.assertIsNone(summary["sparsity"]["sparsity"])
         self.assertEqual(summary["outcomes"]["offer_accepted"], 0)
 
-    def test_research_lab_is_staff_only(self):
+    def test_findings_page_is_public_and_lookup_is_staff_only(self):
         with tempfile.TemporaryDirectory() as tmp:
             with override_settings(PROCESSED_DIR=Path(tmp)):
-                anonymous = self.client.get(reverse("research_lab"))
-                self.assertEqual(anonymous.status_code, 302)
+                public = self.client.get(reverse("research_lab"))
+                self.assertEqual(public.status_code, 200)
+                self.assertContains(public, "Recommender report")
+                self.assertContains(public, "21390581")
+                self.assertNotContains(public, "Candidate lookup")
+                self.assertNotContains(public, "Female")
+
                 user = User.objects.create_user("member", "member@example.com", "StrongPass!2026")
                 self.client.force_login(user)
-                denied = self.client.get(reverse("research_lab"))
-                self.assertEqual(denied.status_code, 302)
+                member_view = self.client.get(reverse("research_lab"))
+                self.assertEqual(member_view.status_code, 200)
+                self.assertNotContains(member_view, "Candidate lookup")
+
                 user.is_staff = True
                 user.save()
-                empty = self.client.get(reverse("research_lab"))
-                self.assertEqual(empty.status_code, 200)
-                self.assertContains(empty, "EDA summary not found")
                 summary = {
                     "counts": {"candidates": 3, "jobs": 2, "processes": 4, "unique_candidates_in_history": 2,
                                "unique_jobs_in_history": 2, "unique_pairs": 3, "repeated_pairs": 1,

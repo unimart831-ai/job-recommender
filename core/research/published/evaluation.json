@@ -1,0 +1,204 @@
+{
+  "relevance": "A held-out job is relevant when the candidate has a recruitment process with that job on or after the cutoff and no earlier process with the same job. NDCG uses the stage weight as the gain: 1 for an application, shortlist, or qualification, 2 when a resume was sent, 3 for an interview, 4 for an offer, and 5 only when the offer was accepted. Precision and recall treat any positive gain as relevant. An ordinary process is not counted as a hire.",
+  "cutoff": "2024-04-14T00:00:00",
+  "validation_cutoff": "2023-04-02T00:00:00",
+  "counts": {
+    "train_processes": 26423,
+    "validation_processes": 6617,
+    "earlier_processes": 33040,
+    "test_processes": 8268
+  },
+  "weights": {
+    "content": 0.25,
+    "collaborative": 0.75,
+    "popularity": 0.0
+  },
+  "weight_fallback": false,
+  "validation_grid": [
+    {
+      "content": 0,
+      "collaborative": 0,
+      "popularity": 1,
+      "ndcg@10": 0.003807,
+      "users": 5675
+    },
+    {
+      "content": 0,
+      "collaborative": 0.25,
+      "popularity": 0.75,
+      "ndcg@10": 0.003827,
+      "users": 5675
+    },
+    {
+      "content": 0,
+      "collaborative": 0.5,
+      "popularity": 0.5,
+      "ndcg@10": 0.003899,
+      "users": 5675
+    },
+    {
+      "content": 0,
+      "collaborative": 0.75,
+      "popularity": 0.25,
+      "ndcg@10": 0.00412,
+      "users": 5675
+    },
+    {
+      "content": 0,
+      "collaborative": 1,
+      "popularity": 0,
+      "ndcg@10": 0.005841,
+      "users": 5675
+    },
+    {
+      "content": 0.25,
+      "collaborative": 0,
+      "popularity": 0.75,
+      "ndcg@10": 0.005727,
+      "users": 5675
+    },
+    {
+      "content": 0.25,
+      "collaborative": 0.25,
+      "popularity": 0.5,
+      "ndcg@10": 0.007066,
+      "users": 5675
+    },
+    {
+      "content": 0.25,
+      "collaborative": 0.5,
+      "popularity": 0.25,
+      "ndcg@10": 0.016486,
+      "users": 5675
+    },
+    {
+      "content": 0.25,
+      "collaborative": 0.75,
+      "popularity": 0.0,
+      "ndcg@10": 0.020284,
+      "users": 5675
+    },
+    {
+      "content": 0.5,
+      "collaborative": 0,
+      "popularity": 0.5,
+      "ndcg@10": 0.014097,
+      "users": 5675
+    },
+    {
+      "content": 0.5,
+      "collaborative": 0.25,
+      "popularity": 0.25,
+      "ndcg@10": 0.018653,
+      "users": 5675
+    },
+    {
+      "content": 0.5,
+      "collaborative": 0.5,
+      "popularity": 0.0,
+      "ndcg@10": 0.018463,
+      "users": 5675
+    },
+    {
+      "content": 0.75,
+      "collaborative": 0,
+      "popularity": 0.25,
+      "ndcg@10": 0.017688,
+      "users": 5675
+    },
+    {
+      "content": 0.75,
+      "collaborative": 0.25,
+      "popularity": 0.0,
+      "ndcg@10": 0.016558,
+      "users": 5675
+    },
+    {
+      "content": 1,
+      "collaborative": 0,
+      "popularity": 0,
+      "ndcg@10": 0.015963,
+      "users": 5675
+    }
+  ],
+  "comparison": {
+    "popularity": {
+      "users": 6739,
+      "precision@5": 3e-05,
+      "recall@5": 7.4e-05,
+      "ndcg@5": 9.1e-05,
+      "map@5": 7.4e-05,
+      "precision@10": 0.000178,
+      "recall@10": 0.001385,
+      "ndcg@10": 0.000515,
+      "map@10": 0.000227,
+      "mrr": 0.000338,
+      "hit_rate@10": 0.001781
+    },
+    "content": {
+      "users": 6739,
+      "precision@5": 0.007538,
+      "recall@5": 0.033748,
+      "ndcg@5": 0.021073,
+      "map@5": 0.016505,
+      "precision@10": 0.00595,
+      "recall@10": 0.052734,
+      "ndcg@10": 0.027282,
+      "map@10": 0.01896,
+      "mrr": 0.020643,
+      "hit_rate@10": 0.058614
+    },
+    "collaborative": {
+      "users": 645,
+      "precision@5": 0.00093,
+      "recall@5": 0.003876,
+      "ndcg@5": 0.002394,
+      "map@5": 0.00168,
+      "precision@10": 0.00093,
+      "recall@10": 0.006977,
+      "ndcg@10": 0.003584,
+      "map@10": 0.002293,
+      "mrr": 0.002907,
+      "hit_rate@10": 0.007752
+    },
+    "hybrid": {
+      "users": 6739,
+      "precision@5": 0.007271,
+      "recall@5": 0.032833,
+      "ndcg@5": 0.020576,
+      "map@5": 0.016217,
+      "precision@10": 0.005787,
+      "recall@10": 0.051794,
+      "ndcg@10": 0.026752,
+      "map@10": 0.018673,
+      "mrr": 0.020225,
+      "hit_rate@10": 0.056982
+    }
+  },
+  "cold_start": {
+    "users": 6094,
+    "precision@5": 0.007877,
+    "recall@5": 0.035679,
+    "ndcg@5": 0.022444,
+    "map@5": 0.017753,
+    "precision@10": 0.00617,
+    "recall@10": 0.055608,
+    "ndcg@10": 0.028904,
+    "map@10": 0.020315,
+    "mrr": 0.021947,
+    "hit_rate@10": 0.06088
+  },
+  "beyond_accuracy": {
+    "intra_list_diversity": 0.6461,
+    "catalog_coverage": 0.760938,
+    "novelty": 18.94828,
+    "popularity_percentile": 0.591436,
+    "notes": {
+      "intra_list_diversity": "Mean pairwise distance between the top-10 vacancies, using 1 minus TF-IDF cosine.",
+      "catalog_coverage": "Distinct top-10 vacancies divided by the number of vacancies in the catalogue.",
+      "novelty": "Mean self-information of the top-10 vacancies. Higher means less concentrated on frequent processes.",
+      "popularity_percentile": "0 is the least recorded vacancy in training and 1 is the most recorded. 0.5 would match the catalogue average."
+    }
+  },
+  "cf_note": "TruncatedSVD with 32 factors. Candidates need at least 2 training processes. 6,543 candidates and 3,092 jobs entered the factorisation."
+}

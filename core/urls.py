@@ -15,6 +15,7 @@ urlpatterns=[
  path("profile/",views.profile,name="profile"),
  path("saved/",views.saved_jobs,name="saved_jobs"),
  path("health/",views.health,name="health"),
- path("research/",research_lab,name="research_lab"),
+ path("findings/",research_lab,name="research_lab"),
+ path("research/",research_lab,name="research_alias"),
  path("research/figures/<str:name>/",research_figure,name="research_figure"),
 ]

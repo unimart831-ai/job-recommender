@@ -1,6 +1,7 @@
 # CareerMatch — Job Opportunity Recommendation Platform
 
-**Live Prototype:** https://job-recommender-production-a987f7b4.up.railway.app/
+- **Live Prototype:** https://job-recommender-production-a987f7b4.up.railway.app/
+- **Findings & Evaluation Report:** https://job-recommender-production-a987f7b4.up.railway.app/findings/
 
 A Django 5 job-discovery web application and offline recommender-systems research benchmark built on the **JTH v1.1** recruitment history dataset.
 
@@ -10,7 +11,7 @@ CareerMatch separates its **offline research pipeline** from its **live web prod
 
 - **Candidate web app:** Email-based authentication, candidate profile management, a searchable 3-column job directory (`6,011` vacancies), opportunity detail pages, saved jobs, interaction logging, and personalized dashboard recommendations with matched-term explanations.
 - **Recommender engine (`core/recommend/`):** Compares four rankers on a strict chronological split — time-decayed **Popularity**, **Content-Based TF-IDF**, **Collaborative Filtering (`TruncatedSVD`)**, and a validation-tuned **Hybrid** blend — persisted as versioned `joblib` artifacts.
-- **Staff Research Report (`/research/`):** Interactive EDA charts, data-preparation summary, model comparison, held-out evaluation results, beyond-accuracy metrics, and a JTH `candidate_id` lookup tool.
+- **Findings Report (`/findings/`):** Publicly accessible (no login required) analytical report with interactive EDA charts, data-preparation summary, model comparison, held-out evaluation results, and beyond-accuracy metrics (plus staff-only JTH `candidate_id` lookup).
 
 ## Tech Stack
 
@@ -79,7 +80,7 @@ python manage.py test core.tests core.test_research core.test_recommend
 
 - Product app: http://127.0.0.1:8000/
 - Job directory: http://127.0.0.1:8000/jobs/
-- Research report (staff only): http://127.0.0.1:8000/research/
+- Findings report (public): http://127.0.0.1:8000/findings/
 - Admin: http://127.0.0.1:8000/admin/
 
 
@@ -118,16 +119,8 @@ The repository includes `railway.toml`, `Procfile`, `.python-version`, `.env.exa
    - `DJANGO_SECRET_KEY` — random secret key (`python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"`)
    - `DJANGO_DEBUG=False`
    - *(Optional)* Attach a Railway Volume mounted at `/data` and set `CAREERMATCH_PROCESSED_DIR=/data/processed` and `CAREERMATCH_ARTIFACTS_DIR=/data/artifacts/recommender`.
-5. Railway automatically runs `collectstatic`, `migrate`, and starts Gunicorn, verifying health at `/health/`.
-6. Populate the catalogue and train the artifact in Railway (via Railway CLI `railway run ...`):
-   ```powershell
-   railway run python download_data.py
-   railway run python manage.py prepare_data
-   railway run python manage.py run_eda
-   railway run python manage.py import_jobs
-   railway run python manage.py train_recommender
-   railway run python manage.py createsuperuser
-   ```
+5. Railway automatically runs `collectstatic`, `migrate`, `bootstrap_jobs` (auto-populating all 6,011 vacancies on first deploy), and starts Gunicorn, verifying health at `/health/`.
+6. Both `/jobs/` (all 6,011 vacancies), `/dashboard/` (live TF-IDF recommendations), and `/findings/` (published aggregate charts & test evaluation) work out of the box on deploy.
 
 ## Production Checklist
 

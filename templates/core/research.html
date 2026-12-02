@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Research{% endblock %}
+{% block title %}Findings{% endblock %}
 {% block body_class %}page-account page-research{% endblock %}
 {% block content %}
 <div class="rp-shell">
@@ -12,8 +12,8 @@
       <a href="#eda"><span>03</span> Exploratory Analysis</a>
       <a href="#models"><span>04</span> Models</a>
       <a href="#evaluation"><span>05</span> Evaluation</a>
-      <a href="#lookup"><span>06</span> Candidate Lookup</a>
-      <a href="#source"><span>07</span> Source</a>
+      {% if user.is_staff %}<a href="#lookup"><span>06</span> Candidate Lookup</a>{% endif %}
+      <a href="#source"><span>{% if user.is_staff %}07{% else %}06{% endif %}</span> Source</a>
     </nav>
     {% if model_panel.trained %}
     <div class="rp-rail-meta">
@@ -28,7 +28,7 @@
   <article class="rp-main">
     <header id="overview" class="rp-sheet rp-hero">
       <div class="rp-hero-top">
-        <p class="rp-kicker">CareerMatch · Research Report</p>
+        <p class="rp-kicker">CareerMatch · Findings</p>
         <p class="rp-meta">
           <span>JTH v{{ source.version|default:"1.1" }}</span>
           <span>Zenodo {{ source.record|default:"21390581" }}</span>
@@ -242,6 +242,7 @@
       </details>
     </section>
 
+    {% if user.is_staff %}
     <section id="lookup" class="rp-sheet">
       <div class="rp-ch"><span>06</span><h2>Candidate lookup</h2></div>
       <p class="rp-lead">Inspect the live top-8 hybrid ranking for a JTH <code>candidate_id</code> from the training catalogue.</p>
@@ -261,6 +262,7 @@
       <p class="rp-small">No ranking returned. The ID is not in the training catalogue.</p>
       {% endif %}
     </section>
+    {% endif %}
     {% else %}
     <section id="models" class="rp-sheet">
       <div class="rp-ch"><span>04</span><h2>Models</h2></div>
@@ -269,7 +271,7 @@
     {% endif %}
 
     <section id="source" class="rp-sheet">
-      <div class="rp-ch"><span>07</span><h2>Source &amp; provenance</h2></div>
+      <div class="rp-ch"><span>{% if user.is_staff %}07{% else %}06{% endif %}</span><h2>Source &amp; provenance</h2></div>
       <p class="rp-cite">{{ source.citation }} Data: <a href="https://doi.org/{{ source.doi }}" target="_blank" rel="noopener">doi.org/{{ source.doi }}</a>. Licence {{ source.license }}; research and teaching use only.</p>
       {% if source.files %}
       <table class="rp-table">

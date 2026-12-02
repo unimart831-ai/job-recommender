@@ -1,0 +1,447 @@
+{
+  "generated_at": "2026-11-23T13:31:42.728903+00:00",
+  "definition": {
+    "interaction": "One history row is one candidate-job recruitment process, not a click and not a hire.",
+    "relevance": "job_offer_accepted_date is the only stage treated as an accepted offer. It is not used as a training label in this step.",
+    "sparsity": "1 - unique (candidate_id, job_id) pairs / (distinct candidates in history x distinct jobs in history)."
+  },
+  "counts": {
+    "candidates": 37554,
+    "jobs": 6011,
+    "processes": 42288,
+    "unique_candidates_in_history": 26101,
+    "unique_jobs_in_history": 4116,
+    "unique_pairs": 41308,
+    "repeated_pairs": 980,
+    "orphan_candidate_rows": 0,
+    "orphan_job_rows": 0,
+    "candidates_with_no_history": 11453,
+    "jobs_with_no_history": 1895
+  },
+  "sparsity": {
+    "unique_pairs": 41308,
+    "matrix_candidates": 26101,
+    "matrix_jobs": 4116,
+    "density": 0.0003845,
+    "sparsity": 0.9996155
+  },
+  "stages": {
+    "spontaneous_application": 3417,
+    "shortlist": 37734,
+    "qualification": 24235,
+    "resume_sent_to_company": 7118,
+    "interview_1": 2813,
+    "interview_2": 825,
+    "interview_3": 229,
+    "interview_4": 68,
+    "offer_proposed": 899,
+    "offer_accepted": 857
+  },
+  "outcomes": {
+    "processes": 42288,
+    "offer_proposed": 899,
+    "offer_accepted": 857,
+    "offer_accepted_share_of_processes": 0.0203
+  },
+  "last_stage_reached": {
+    "Qualification": 17107,
+    "Shortlist": 14697,
+    "Resume Sent": 4140,
+    "Application Made": 3210,
+    "1st Interview": 1700,
+    "Offer Accepted": 857,
+    "2nd Interview": 416,
+    "3rd Interview": 98,
+    "Offer Received": 43,
+    "4th Interview": 20
+  },
+  "interactions_per_candidate": {
+    "min": 1,
+    "p50": 1.0,
+    "p90": 3.0,
+    "max": 40,
+    "mean": 1.620167809662465
+  },
+  "interactions_per_job": {
+    "min": 1,
+    "p50": 5.0,
+    "p90": 27.0,
+    "max": 213,
+    "mean": 10.274052478134111
+  },
+  "temporal": {
+    "start": "2018-03-24",
+    "end": "2025-05-03",
+    "monthly_end_of_process": {
+      "2018-03": 2,
+      "2018-04": 26,
+      "2018-05": 19,
+      "2018-06": 8,
+      "2018-07": 9,
+      "2018-08": 5,
+      "2018-09": 8,
+      "2018-10": 8,
+      "2018-11": 17,
+      "2018-12": 14,
+      "2019-01": 24,
+      "2019-02": 17,
+      "2019-03": 25,
+      "2019-04": 22,
+      "2019-05": 10,
+      "2019-06": 21,
+      "2019-07": 41,
+      "2019-08": 41,
+      "2019-09": 32,
+      "2019-10": 46,
+      "2019-11": 34,
+      "2019-12": 37,
+      "2020-01": 30,
+      "2020-02": 31,
+      "2020-03": 59,
+      "2020-04": 38,
+      "2020-05": 44,
+      "2020-06": 61,
+      "2020-07": 16,
+      "2020-08": 37,
+      "2020-09": 42,
+      "2020-10": 27,
+      "2020-11": 28,
+      "2020-12": 32,
+      "2021-01": 35,
+      "2021-02": 53,
+      "2021-03": 43,
+      "2021-04": 24,
+      "2021-05": 18,
+      "2021-06": 47,
+      "2021-07": 29,
+      "2021-08": 43,
+      "2021-09": 30,
+      "2021-10": 39,
+      "2021-11": 16,
+      "2021-12": 27,
+      "2022-01": 26,
+      "2022-02": 30,
+      "2022-03": 36,
+      "2022-04": 43,
+      "2022-05": 79,
+      "2022-06": 54,
+      "2022-07": 55,
+      "2022-08": 41,
+      "2022-09": 61,
+      "2022-10": 57,
+      "2022-11": 88,
+      "2022-12": 110,
+      "2023-01": 170,
+      "2023-02": 124,
+      "2023-03": 12,
+      "2023-09": 2,
+      "2023-10": 48,
+      "2023-11": 48,
+      "2023-12": 44,
+      "2024-01": 204,
+      "2024-02": 529,
+      "2024-03": 760,
+      "2024-04": 745,
+      "2024-05": 763,
+      "2024-06": 670,
+      "2024-07": 942,
+      "2024-08": 351,
+      "2024-09": 616,
+      "2024-10": 728,
+      "2024-11": 335,
+      "2024-12": 315,
+      "2025-01": 335,
+      "2025-02": 523,
+      "2025-03": 701,
+      "2025-04": 87,
+      "2025-05": 1
+    }
+  },
+  "missing": {
+    "candidates": {
+      "candidate_id": 0.0,
+      "create_date": 0.0742,
+      "skills": 0.1137,
+      "expertise_area": 0.0795,
+      "job_category": 0.2685,
+      "years_experience": 0.835,
+      "actual_salary": 0.9388,
+      "actual_daily_salary": 0.9773,
+      "contract_type": 0.1487,
+      "zipcode": 0.4155,
+      "source": 0.1429,
+      "llm_sex": 0.0,
+      "llm_nationality": 0.0804,
+      "llm_languages_spoken": 0.1214,
+      "llm_highest_diploma": 0.0,
+      "llm_from_top_university": 0.0,
+      "llm_multiple_degrees": 0.0,
+      "llm_ongoing_education": 0.0,
+      "llm_years_of_work_experience": 0.0,
+      "llm_number_of_previous_positions": 0.0,
+      "llm_number_of_unique_employers": 0.0,
+      "llm_management_experience": 0.0,
+      "llm_years_of_management_roles": 0.0,
+      "llm_industry_domains": 0.1068,
+      "llm_entrepreneurial_experience": 0.0,
+      "llm_startup_experience": 0.0,
+      "llm_large_company_experience": 0.0,
+      "llm_freelance_experience": 0.0,
+      "llm_contract_experience": 0.0,
+      "llm_international_work_experience": 0.0,
+      "llm_remote_work_experience": 0.0,
+      "llm_average_job_duration_months": 0.0,
+      "llm_number_of_career_gaps": 0.0,
+      "llm_leadership_experience": 0.0,
+      "llm_hard_skills": 0.1205,
+      "llm_soft_skills": 0.1403,
+      "llm_programming_languages": 0.2976,
+      "llm_tools_technologies": 0.1506,
+      "llm_certifications": 0.7737,
+      "llm_volunteer_experience": 0.0,
+      "llm_has_publications": 0.0,
+      "llm_has_patents": 0.0,
+      "llm_has_portfolio_or_github_or_website": 0.0,
+      "llm_has_linkedin": 0.0,
+      "llm_participated_in_competitions": 0.0,
+      "llm_hobbies": 0.5207,
+      "llm_expertise_area": 0.1227,
+      "llm_job_category": 0.1121,
+      "llm_estimated_salary_eur_per_year": 0.0,
+      "llm_client_facing_role": 0.0,
+      "llm_values": 0.2727,
+      "llm_seniority_level": 0.0,
+      "llm_age_bucket": 0.7736,
+      "llm_graduation_recency": 0.0
+    },
+    "jobs": {
+      "job_id": 0.0,
+      "create_date": 0.0,
+      "job_category": 0.7856,
+      "skills": 0.022,
+      "contract_type": 0.0,
+      "expertise_area": 0.3058,
+      "years_experience": 0.8887,
+      "zipcode": 0.026,
+      "salary": 0.3417,
+      "daily_rate": 0.6804,
+      "source": 0.8949,
+      "llm_remote_possible": 0.0,
+      "llm_industry_domains": 0.0003,
+      "llm_company_values": 0.117,
+      "llm_seniority_level": 0.0,
+      "llm_salary_estimation_eur_per_year": 0.0,
+      "llm_required_languages_spoken": 0.0,
+      "llm_required_lowest_diploma": 0.0,
+      "llm_required_years_of_work_experience": 0.0,
+      "llm_required_management_experience": 0.0,
+      "llm_is_startup": 0.0,
+      "llm_is_large_company": 0.0,
+      "llm_required_freelance_experience": 0.0,
+      "llm_required_contract_experience": 0.0,
+      "llm_required_international_work_experience": 0.0,
+      "llm_required_leadership_experience": 0.0,
+      "llm_hard_skills": 0.0028,
+      "llm_soft_skills": 0.0433,
+      "llm_programming_languages": 0.2051,
+      "llm_tools_technologies": 0.0469,
+      "llm_certifications": 0.982,
+      "llm_expertise_area": 0.0007,
+      "llm_job_category": 0.0007,
+      "llm_client_facing_role": 0.0
+    },
+    "history": {
+      "application_id": 0.0,
+      "candidate_id": 0.0,
+      "job_id": 0.0,
+      "spontaneous_application_date": 0.9192,
+      "shortlist_date": 0.1077,
+      "qualification_date": 0.4269,
+      "resume_sent_to_company_date": 0.8317,
+      "1st_interview_date": 0.9335,
+      "2nd_interview_date": 0.9805,
+      "3rd_interview_date": 0.9946,
+      "4th_interview_date": 0.9984,
+      "job_offer_proposed_date": 0.9787,
+      "job_offer_accepted_date": 0.9797,
+      "end_of_process_date": 0.7387,
+      "last_stage_reached": 0.0,
+      "application_source": 0.7618
+    }
+  },
+  "top_job_categories": [
+    {
+      "name": "backend developer",
+      "count": 256
+    },
+    {
+      "name": "_rare_job_category_",
+      "count": 249
+    },
+    {
+      "name": "full stack developer",
+      "count": 158
+    },
+    {
+      "name": "frontend developer",
+      "count": 95
+    },
+    {
+      "name": "devops engineer",
+      "count": 75
+    },
+    {
+      "name": "technical lead",
+      "count": 65
+    },
+    {
+      "name": "embedded system engineer",
+      "count": 62
+    },
+    {
+      "name": "moa project manager",
+      "count": 61
+    },
+    {
+      "name": "system administrator",
+      "count": 60
+    },
+    {
+      "name": "system engineer",
+      "count": 60
+    },
+    {
+      "name": "product owner",
+      "count": 59
+    },
+    {
+      "name": "mobile developer",
+      "count": 44
+    },
+    {
+      "name": "hardware engineer",
+      "count": 39
+    },
+    {
+      "name": "embedded systems developer",
+      "count": 37
+    },
+    {
+      "name": "business analyst",
+      "count": 27
+    }
+  ],
+  "top_candidate_skills": [
+    {
+      "name": "javascript",
+      "count": 8858
+    },
+    {
+      "name": "php",
+      "count": 8331
+    },
+    {
+      "name": "python",
+      "count": 6555
+    },
+    {
+      "name": "linux",
+      "count": 6199
+    },
+    {
+      "name": "java",
+      "count": 5296
+    },
+    {
+      "name": "project management",
+      "count": 4981
+    },
+    {
+      "name": "sql",
+      "count": 4963
+    },
+    {
+      "name": "c++",
+      "count": 4733
+    },
+    {
+      "name": "react.js",
+      "count": 4212
+    },
+    {
+      "name": "c",
+      "count": 4032
+    },
+    {
+      "name": "mysql",
+      "count": 3709
+    },
+    {
+      "name": "node.js",
+      "count": 3708
+    },
+    {
+      "name": "git",
+      "count": 3681
+    },
+    {
+      "name": "windows",
+      "count": 3056
+    },
+    {
+      "name": "database",
+      "count": 2920
+    }
+  ],
+  "rare_skill_candidate_rows": 579,
+  "figures": [
+    "funnel_stages.html",
+    "last_stage.html",
+    "interactions_per_candidate.html",
+    "interactions_per_job.html",
+    "timeline.html",
+    "job_categories.html",
+    "missingness.html"
+  ],
+  "fingerprint": {
+    "dataset": "JTH",
+    "dataset_version": "1.1",
+    "zenodo_record": "21390581",
+    "doi": "10.5281/zenodo.21390581",
+    "license": "CC BY-NC 4.0",
+    "files": {
+      "candidates.csv": {
+        "bytes": 19880295,
+        "sha256": "4328ceb1678757ce19b62105e97cca70759f38c332bef13cf9746badbbf3f692"
+      },
+      "jobs.csv": {
+        "bytes": 2394286,
+        "sha256": "5bcd9e4379e558b98418e2242d321757612a96887b934e0d3ece6eb4a9952628"
+      },
+      "history.csv": {
+        "bytes": 2749081,
+        "sha256": "0348bb0017156a91fe40fdd4346846982587940a0796dae3941da55312ade2a3"
+      }
+    }
+  },
+  "per_candidate_bins": {
+    "labels": [
+      "1",
+      "2",
+      "3",
+      "4\u20135",
+      "6\u201310",
+      "11\u201320",
+      "21+"
+    ],
+    "values": [
+      17871,
+      4692,
+      1669,
+      1284,
+      538,
+      43,
+      4
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "version": "20261123T141639Z",
+  "trained_at": "2026-11-23T14:16:40.223331+00:00",
+  "cutoff": "2024-04-14T00:00:00",
+  "validation_cutoff": "2023-04-02T00:00:00",
+  "weights": {
+    "content": 0.25,
+    "collaborative": 0.75,
+    "popularity": 0.0
+  },
+  "validation_grid": [
+    {
+      "content": 0,
+      "collaborative": 0,
+      "popularity": 1,
+      "ndcg@10": 0.003807,
+      "users": 5675
+    },
+    {
+      "content": 0,
+      "collaborative": 0.25,
+      "popularity": 0.75,
+      "ndcg@10": 0.003827,
+      "users": 5675
+    },
+    {
+      "content": 0,
+      "collaborative": 0.5,
+      "popularity": 0.5,
+      "ndcg@10": 0.003899,
+      "users": 5675
+    },
+    {
+      "content": 0,
+      "collaborative": 0.75,
+      "popularity": 0.25,
+      "ndcg@10": 0.00412,
+      "users": 5675
+    },
+    {
+      "content": 0,
+      "collaborative": 1,
+      "popularity": 0,
+      "ndcg@10": 0.005841,
+      "users": 5675
+    },
+    {
+      "content": 0.25,
+      "collaborative": 0,
+      "popularity": 0.75,
+      "ndcg@10": 0.005727,
+      "users": 5675
+    },
+    {
+      "content": 0.25,
+      "collaborative": 0.25,
+      "popularity": 0.5,
+      "ndcg@10": 0.007066,
+      "users": 5675
+    },
+    {
+      "content": 0.25,
+      "collaborative": 0.5,
+      "popularity": 0.25,
+      "ndcg@10": 0.016486,
+      "users": 5675
+    },
+    {
+      "content": 0.25,
+      "collaborative": 0.75,
+      "popularity": 0.0,
+      "ndcg@10": 0.020284,
+      "users": 5675
+    },
+    {
+      "content": 0.5,
+      "collaborative": 0,
+      "popularity": 0.5,
+      "ndcg@10": 0.014097,
+      "users": 5675
+    },
+    {
+      "content": 0.5,
+      "collaborative": 0.25,
+      "popularity": 0.25,
+      "ndcg@10": 0.018653,
+      "users": 5675
+    },
+    {
+      "content": 0.5,
+      "collaborative": 0.5,
+      "popularity": 0.0,
+      "ndcg@10": 0.018463,
+      "users": 5675
+    },
+    {
+      "content": 0.75,
+      "collaborative": 0,
+      "popularity": 0.25,
+      "ndcg@10": 0.017688,
+      "users": 5675
+    },
+    {
+      "content": 0.75,
+      "collaborative": 0.25,
+      "popularity": 0.0,
+      "ndcg@10": 0.016558,
+      "users": 5675
+    },
+    {
+      "content": 1,
+      "collaborative": 0,
+      "popularity": 0,
+      "ndcg@10": 0.015963,
+      "users": 5675
+    }
+  ],
+  "counts": {
+    "train_processes": 26423,
+    "validation_processes": 6617,
+    "earlier_processes": 33040,
+    "test_processes": 8268
+  },
+  "config": {
+    "max_features": 8000,
+    "min_df": 2,
+    "svd_components": 32,
+    "cf_min_processes": 2,
+    "popularity_half_life_days": 365
+  },
+  "cf_note": "TruncatedSVD with 32 factors. Candidates need at least 2 training processes. 6,543 candidates and 3,092 jobs entered the factorisation.",
+  "relevance": "A held-out job is relevant when the candidate has a recruitment process with that job on or after the cutoff and no earlier process with the same job. NDCG uses the stage weight as the gain: 1 for an application, shortlist, or qualification, 2 when a resume was sent, 3 for an interview, 4 for an offer, and 5 only when the offer was accepted. Precision and recall treat any positive gain as relevant. An ordinary process is not counted as a hire.",
+  "candidates": 37554,
+  "jobs": 6011
+}

@@ -45,19 +45,21 @@ def _fmt(value):
     return str(value)
 
 
-def _per_candidate_bins(processed_dir: Path):
+def _per_candidate_bins(summary: dict, processed_dir: Path):
     path = Path(processed_dir) / "history.csv"
-    if not path.is_file():
-        return None
-    header = pd.read_csv(path, nrows=0).columns.tolist()
-    if "candidate_id" not in header:
-        return None
-    sizes = pd.read_csv(path, usecols=["candidate_id"]).groupby("candidate_id").size()
-    edges = [(1, 1, "1"), (2, 2, "2"), (3, 3, "3"), (4, 5, "4–5"), (6, 10, "6–10"), (11, 20, "11–20"), (21, 10**9, "21+")]
-    return {
-        "labels": [label for _, _, label in edges],
-        "values": [int(((sizes >= lo) & (sizes <= hi)).sum()) for lo, hi, _ in edges],
-    }
+    if path.is_file():
+        header = pd.read_csv(path, nrows=0).columns.tolist()
+        if "candidate_id" in header:
+            sizes = pd.read_csv(path, usecols=["candidate_id"]).groupby("candidate_id").size()
+            edges = [(1, 1, "1"), (2, 2, "2"), (3, 3, "3"), (4, 5, "4–5"), (6, 10, "6–10"), (11, 20, "11–20"), (21, 10**9, "21+")]
+            return {
+                "labels": [label for _, _, label in edges],
+                "values": [int(((sizes >= lo) & (sizes <= hi)).sum()) for lo, hi, _ in edges],
+            }
+    cached = summary.get("per_candidate_bins")
+    if isinstance(cached, dict) and cached.get("labels") and cached.get("values"):
+        return cached
+    return None
 
 
 def _charts(summary, processed_dir: Path):
@@ -125,7 +127,7 @@ def _charts(summary, processed_dir: Path):
             "values": [value for _, value in top],
         })
 
-    bins = _per_candidate_bins(processed_dir)
+    bins = _per_candidate_bins(summary, processed_dir)
     if bins and any(bins["values"]):
         stats = summary.get("interactions_per_candidate") or {}
         charts.append({
