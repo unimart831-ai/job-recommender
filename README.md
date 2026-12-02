@@ -1,5 +1,7 @@
 # CareerMatch — Job Opportunity Recommendation Platform
 
+**Live Prototype:** https://job-recommender-production-a987f7b4.up.railway.app/
+
 A Django 5 job-discovery web application and offline recommender-systems research benchmark built on the **JTH v1.1** recruitment history dataset.
 
 ## Overview
